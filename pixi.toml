@@ -1,0 +1,13 @@
+[workspace]
+authors = ["Scott Henderson <3924836+scottyhq@users.noreply.github.com>"]
+channels = ["conda-forge"]
+name = "devpod"
+platforms = ["osx-arm64", "linux-64", "linux-aarch64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+xarray = ">=2025.10.1,<2026"
+gdal = ">=3.12.0,<4"
+ipykernel = ">=7.1.0,<8"

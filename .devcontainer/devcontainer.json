@@ -1,0 +1,21 @@
+// https://pixi.sh/latest/integration/editor/vscode/#devcontainer-extension
+{
+  "name": "devpod-test",
+  "build": {
+    "dockerfile": "Dockerfile",
+    "context": "."
+  },
+  "mounts": [
+    "source=${localWorkspaceFolderBasename}-pixi,target=${containerWorkspaceFolder}/.pixi,type=volume"
+  ],
+  // These should execute in order below
+  "onCreateCommand": {
+    "configure_jupyterlab": "pip install jupyterlab_myst pixi-kernel"
+  },
+  "postCreateCommand": {
+    "set_pixi_permissions": "sudo chown vscode .pixi"
+  },
+  "postStartCommand": {
+    "configure_jupyterlab": "pixi install"
+  }
+}
